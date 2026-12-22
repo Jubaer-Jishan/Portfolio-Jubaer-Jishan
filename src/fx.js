@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import anime from "animejs";
+import { animate, createTimeline, remove, set, stagger, svg } from "animejs";
 import "lenis/dist/lenis.css";
 gsap.registerPlugin(ScrollTrigger);
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -25,33 +25,31 @@ export function useFx(tab) {
     document.addEventListener("click", click);
 
     const heroLetters = "h1 .split-word .ch";
-    anime.set(heroLetters, { opacity: 0, translateY: "120%", rotateX: -65 });
-    anime.set(".who, header p, header .row", { opacity: 0, translateY: 20 });
-    anime.set(".hero-portrait", { opacity: 0 });
-    anime({
-      targets: heroLetters,
+    set(heroLetters, { opacity: 0, translateY: "120%", rotateX: -65 });
+    set(".who, header p, header .row", { opacity: 0, translateY: 20 });
+    set(".hero-portrait", { opacity: 0 });
+    animate(heroLetters, {
       translateY: ["120%", 0],
       rotateX: [-65, 0],
       opacity: [0, 1],
       duration: 560,
-      delay: anime.stagger(5),
-      easing: "easeOutExpo",
+      delay: stagger(5),
+      ease: "outExpo",
     });
-    anime({
-      targets: ".who, header p, header .row",
+    animate(".who, header p, header .row", {
       opacity: [0, 1],
       translateY: [20, 0],
       duration: 550,
-      delay: anime.stagger(25),
-      easing: "easeOutExpo",
+      delay: stagger(25),
+      ease: "outExpo",
     });
-    anime({
-      targets: ".hero-portrait",
+    animate(".hero-portrait", {
       opacity: [0, 1],
       duration: 700,
-      easing: "easeOutExpo",
+      ease: "outExpo",
     });
 
+    let signatureAnimation;
     const ctx = gsap.context(() => {
       gsap.utils
         .toArray(
@@ -111,30 +109,58 @@ export function useFx(tab) {
         start: "top 88%",
         once: true,
         onEnter: () => {
-          anime({
-            targets: ".footer-drawable",
-            strokeDashoffset: [anime.setDashoffset, 0],
+          animate(svg.createDrawable(".footer-drawable"), {
+            draw: ["0 0", "0 1"],
             duration: 1800,
-            delay: anime.stagger(180),
-            easing: "easeInOutSine",
+            delay: stagger(180),
+            ease: "inOutSine",
           });
         },
       });
-      const signaturePaths = gsap.utils.toArray(".signature-drawable");
-      signaturePaths.forEach((path) =>
-        gsap.set(path, { strokeDashoffset: anime.setDashoffset(path) }),
+      const signatureDrawables = svg.createDrawable(".signature-drawable");
+      const signatureLayers = Array.from(
+        { length: Math.ceil(signatureDrawables.length / 2) },
+        (_, index) =>
+          [
+            signatureDrawables[index],
+            signatureDrawables[signatureDrawables.length - index - 1],
+          ].filter(Boolean),
       );
-      gsap.to(signaturePaths, {
-        strokeDashoffset: 0,
-        ease: "none",
-        stagger: 0.035,
-        scrollTrigger: {
+      if (signatureDrawables.length) {
+        const signatureLength = signatureLayers.reduce(
+          (total, paths) =>
+            total +
+            paths.reduce((layerTotal, path) => layerTotal + path.getTotalLength(), 0) /
+              paths.length,
+          0,
+        );
+        signatureAnimation = createTimeline({
+          autoplay: false,
+          defaults: { ease: "linear" },
+        });
+        signatureLayers.forEach((paths) => {
+          const layerLength =
+            paths.reduce((total, path) => total + path.getTotalLength(), 0) /
+            paths.length;
+          signatureAnimation
+            .add(paths, {
+              draw: ["0 0", "0 1"],
+              duration: (1600 * layerLength) / signatureLength,
+            })
+            .add(paths, { fillOpacity: [0, 1], duration: 1 });
+        });
+        const updateSignature = (trigger) =>
+          signatureAnimation.seek(
+            signatureAnimation.duration * trigger.progress,
+          );
+        ScrollTrigger.create({
           trigger: ".signature-link",
           start: "top 110%",
           end: "max",
-          scrub: true,
-        },
-      });
+          onUpdate: updateSignature,
+          onRefresh: updateSignature,
+        });
+      }
       gsap.utils.toArray("[data-count]").forEach((el) =>
         ScrollTrigger.create({
           trigger: el,
@@ -142,14 +168,13 @@ export function useFx(tab) {
           once: true,
           onEnter: () => {
             const o = { v: 0 };
-            anime({
-              targets: o,
+            animate(o, {
               v: +el.dataset.count,
-              round: 1,
               duration: 1800,
-              easing: "easeOutExpo",
-              update: () =>
-                (el.textContent = o.v.toLocaleString("en-US") + "+"),
+              ease: "outExpo",
+              onUpdate: () =>
+                (el.textContent =
+                  Math.round(o.v).toLocaleString("en-US") + "+"),
             });
           },
         }),
@@ -185,7 +210,8 @@ export function useFx(tab) {
       gsap.ticker.remove(tick);
       lenis.destroy();
       document.removeEventListener("click", click);
-      anime.remove(".footer-drawable, .signature-drawable");
+      remove(".footer-drawable, .signature-drawable");
+      if (signatureAnimation) signatureAnimation.cancel();
       mags.forEach((b) => {
         b.removeEventListener("mousemove", move);
         b.removeEventListener("mouseleave", out);
@@ -194,12 +220,11 @@ export function useFx(tab) {
   }, []);
   useEffect(() => {
     if (still()) return;
-    anime({
-      targets: "article ul li, article .project-tech-icons .skill-icon",
+    animate("article ul li, article .project-tech-icons .skill-icon", {
       opacity: [0, 1],
       translateX: [16, 0],
-      delay: anime.stagger(45),
-      easing: "easeOutCubic",
+      delay: stagger(45),
+      ease: "outCubic",
       duration: 450,
     });
     ScrollTrigger.refresh();

@@ -32,12 +32,14 @@ import {
   siChartdotjs,
   siTypeorm,
   siGithub,
+  siWhatsapp,
 } from "simple-icons";
 import "./style.css";
 import { useFx } from "./fx";
 const MAIL = "connect.jubaerjishan@gmail.com",
   GH = "https://github.com/Jubaer-Jishan",
-  IN = "https://www.linkedin.com/in/jubaer-jishan/";
+  IN = "https://www.linkedin.com/in/jubaer-jishan/",
+  WHATSAPP = "https://wa.me/8801971348862";
 const P = [
   {
     n: "RestroTrack",
@@ -142,33 +144,54 @@ const PROJECT_KINDS = [
   "RESEARCH COLLABORATION",
 ];
 const SIGNATURE_STROKES = [
-  { x: 0, d: "M8 16H52M48 16V58C48 74 40 84 27 84C18 84 11 80 7 73" },
-  { x: 56, d: "M8 38V58C8 68 14 74 23 74C32 74 39 67 43 56V38M43 56V74" },
   {
-    x: 112,
-    d: "M10 15V74M10 53C14 43 23 38 33 39C44 40 50 49 49 59C48 69 40 74 30 74C20 74 13 68 10 60",
+    x: 0,
+    d: "M487 494Q487 -25 127 -25Q71 -25 18 -10V86Q77 66 129 66Q267 66 328 170.5Q389 275 389 496V1434H487Z",
   },
   {
-    x: 168,
-    d: "M42 51C42 42 35 37 25 37C14 37 7 45 7 56C7 67 14 74 25 74C33 74 39 70 42 65V74",
+    x: 45.15,
+    d: "M840 0V186H836Q729 -25 506 -25Q143 -25 143 432V1024H236V455Q236 247 304.5 153Q373 59 520 59Q663 59 751.5 164Q840 269 840 444V1024H932V0Z",
   },
   {
-    x: 224,
-    d: "M8 56H43C43 45 37 38 27 38C16 38 8 45 8 56C8 67 16 74 27 74C34 74 39 71 43 67",
+    x: 117.72,
+    d: "M260 182H256V0H164V1516H256V813H260Q315 926 417.5 987.5Q520 1049 643 1049Q838 1049 947.5 914.5Q1057 780 1057 549Q1057 292 930 133.5Q803 -25 600 -25Q370 -25 260 182ZM256 563V434Q256 280 353 169.5Q450 59 608 59Q765 59 863 193.5Q961 328 961 547Q961 739 871 852Q781 965 631 965Q452 965 354 845Q256 725 256 563Z",
   },
-  { x: 280, d: "M9 74V39M9 55C15 44 23 39 32 40C37 40 41 42 44 46" },
-  { x: 342, d: "M8 16H52M48 16V58C48 74 40 84 27 84C18 84 11 80 7 73" },
-  { x: 398, d: "M14 39V74M14 19V20" },
   {
-    x: 432,
-    d: "M39 42C31 37 18 38 11 44C4 50 11 56 24 60C37 64 39 69 32 73C24 78 11 75 5 70",
+    x: 193.53,
+    d: "M776 0V205H772Q723 100 629.5 37.5Q536 -25 422 -25Q276 -25 191 57Q106 139 106 264Q106 532 461 588L776 635Q776 965 528 965Q359 965 199 829V940Q256 985 353.5 1017Q451 1049 537 1049Q695 1049 781.5 951Q868 853 868 666V0ZM494 510Q333 487 268 435.5Q203 384 203 268Q203 177 263.5 118Q324 59 432 59Q580 59 678 168.5Q776 278 776 451V551Z",
   },
-  { x: 477, d: "M11 15V74M11 53C16 44 24 39 32 40C41 41 42 49 41 57V74" },
   {
-    x: 535,
-    d: "M42 51C42 42 35 37 25 37C14 37 7 45 7 56C7 67 14 74 25 74C33 74 39 70 42 65V74",
+    x: 260.76,
+    d: "M186 508Q186 297 283.5 178Q381 59 551 59Q723 59 887 186V88Q728 -25 532 -25Q334 -25 212 117Q90 259 90 518Q90 742 217.5 895.5Q345 1049 549 1049Q740 1049 842 915Q944 781 944 549V508ZM848 592Q842 769 763 867Q684 965 545 965Q401 965 306.5 868.5Q212 772 190 592Z",
   },
-  { x: 591, d: "M9 74V39M9 54C14 44 22 39 31 40C40 41 42 48 42 57V74" },
+  {
+    x: 329.4,
+    d: "M647 928Q601 961 539 961Q418 961 336 836Q254 711 254 481V0H164V1024H254V797H258Q293 914 369 979Q445 1044 545 1044Q602 1044 647 1026Z",
+  },
+  {
+    x: 410.92,
+    d: "M487 494Q487 -25 127 -25Q71 -25 18 -10V86Q77 66 129 66Q267 66 328 170.5Q389 275 389 496V1434H487Z",
+  },
+  {
+    x: 456.07,
+    d: "M209 1282Q179 1282 156 1304Q133 1326 133 1360Q133 1393 156.5 1413.5Q180 1434 209 1434Q240 1434 263.5 1414Q287 1394 287 1360Q287 1328 264 1305Q241 1282 209 1282ZM164 0V1024H256V0Z",
+  },
+  {
+    x: 485.73,
+    d: "M111 45V156Q163 111 237 85Q311 59 365 59Q606 59 606 256Q606 324 553 372Q500 420 381 471Q234 535 174.5 603.5Q115 672 115 770Q115 895 210.5 972Q306 1049 446 1049Q578 1049 672 995V891Q558 965 436 965Q335 965 273 912.5Q211 860 211 776Q211 703 250 657.5Q289 612 422 553Q582 481 642 419.5Q702 358 702 256Q702 134 610.5 54.5Q519 -25 358 -25Q210 -25 111 45Z",
+  },
+  {
+    x: 539.19,
+    d: "M860 0V614Q860 796 794 880.5Q728 965 588 965Q456 965 356 862Q256 759 256 567V0H164V1516H256V840H260Q381 1049 612 1049Q778 1049 865 942Q952 835 952 635V0Z",
+  },
+  {
+    x: 611.76,
+    d: "M776 0V205H772Q723 100 629.5 37.5Q536 -25 422 -25Q276 -25 191 57Q106 139 106 264Q106 532 461 588L776 635Q776 965 528 965Q359 965 199 829V940Q256 985 353.5 1017Q451 1049 537 1049Q695 1049 781.5 951Q868 853 868 666V0ZM494 510Q333 487 268 435.5Q203 384 203 268Q203 177 263.5 118Q324 59 432 59Q580 59 678 168.5Q776 278 776 451V551Z",
+  },
+  {
+    x: 679,
+    d: "M860 0V596Q860 965 594 965Q446 965 351 856.5Q256 748 256 588V0H164V1024H256V838H260Q372 1049 610 1049Q776 1049 864 938.5Q952 828 952 623V0Z",
+  },
 ];
 const ARCH = [
   {
@@ -561,10 +584,23 @@ function Architecture({ project, index }) {
 function App() {
   const [skill, setSkill] = useState(null),
     [light, setLight] = useState(false),
-    [copied, setCopied] = useState(false);
+    [copied, setCopied] = useState(false),
+    [copyError, setCopyError] = useState(false),
+    [showWhatsappCta, setShowWhatsappCta] = useState(true);
   useEffect(() => {
     document.documentElement.dataset.theme = light ? "light" : "dark";
   }, [light]);
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const backToTop = document.querySelector(".footer-bottom > a");
+    if (!backToTop) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowWhatsappCta(!entry.isIntersecting),
+      { rootMargin: "0px 0px 80px 0px" },
+    );
+    observer.observe(backToTop);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     if (!matchMedia("(pointer: fine)").matches) return;
     let frame = 0,
@@ -594,6 +630,17 @@ function App() {
   }, []);
   useFx(0);
   const pick = (s) => setSkill((current) => (current === s ? null : s));
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(MAIL);
+      setCopied(true);
+      setCopyError(false);
+    } catch (error) {
+      setCopied(false);
+      setCopyError(true);
+      console.error("Unable to copy email address", error);
+    }
+  };
   return (
     <>
       <div className="progress" />
@@ -625,6 +672,20 @@ function App() {
           {light ? "Dark mode" : "Light mode"}
         </button>
       </nav>
+      {showWhatsappCta && (
+        <a
+          className="floating-whatsapp"
+          href={WHATSAPP}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with me on WhatsApp"
+          title="Chat on WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={siWhatsapp.path} />
+          </svg>
+        </a>
+      )}
       <header className="w hero" id="top">
         <div className="hero-copy">
           <div className="eyebrow">
@@ -634,7 +695,7 @@ function App() {
           </div>
           <div className="who">
             <b>Md. Jubaer Amin Jishan</b>
-            <span>Backend &amp; Full-stack Engineer · AIUB, CSE</span>
+            <span>Junior Software Engineer (Backend / Full-stack) · BSc in CSE, AIUB</span>
           </div>
           <h1 aria-label="I build software that solves real business problems.">
             {"I build software that solves real business problems."
@@ -654,14 +715,14 @@ function App() {
           <p className="hero-intro">
             I design and ship dependable software—from offline-first business
             systems to full-stack platforms.{" "}
-            <span>5+ client projects delivered.</span>
+            <span>I build backend and full-stack systems with C#/.NET, NestJS and Next.js, from offline-first POS to research platforms. Looking for a full-time software engineering role.</span>
           </p>
           <div className="row">
             <a className="btn main" href="/Jubaer-Jishan-CV.pdf" download>
               Download CV
             </a>
             <a className="btn" href="#contact">
-              Contact me
+              Hire me
             </a>
             <SocialIcon href={GH} icon={siGithub} label="GitHub" />
             <SocialIcon href={IN} label="LinkedIn" />
@@ -672,7 +733,7 @@ function App() {
       <div className="stats w">
         {[
           ["5+", "client projects delivered"],
-          ["500+", "problems solved"],
+          ["500+", "problems solved (CF, LeetCode etc.)"],
           ["80+", "contest participations"],
         ].map(([a, b], k) => (
           <div key={b}>
@@ -898,23 +959,59 @@ function App() {
         <div className="contact-panel">
           <div className="eyebrow">04 / GET IN TOUCH</div>
           <h2>
-            Have a hard problem?
+            Hiring a software engineer?
             <br />
-            <span>Let’s build the fix.</span>
+            <span>Let's talk.</span>
           </h2>
-          <p>{MAIL}</p>
+          <div className="contact-email">
+            <p>{MAIL}</p>
+            <button
+              className="copy-email"
+              type="button"
+              onClick={copyEmail}
+              aria-label={copied ? "Email copied" : "Copy email address"}
+              title={copied ? "Email copied" : "Copy email address"}
+            >
+              {copied ? (
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m5 12 4 4L19 6" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2" />
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+                </svg>
+              )}
+            </button>
+            {(copied || copyError) && (
+              <span
+                className="copy-email-status"
+                role={copyError ? "alert" : "status"}
+              >
+                {copyError ? "Copy failed; select the address" : "Copied"}
+              </span>
+            )}
+          </div>
           <div className="row">
-            <a className="btn main" href={"mailto:" + MAIL}>
+            <a
+              className="btn main"
+              href={`mailto:${MAIL}?subject=${encodeURIComponent("Portfolio inquiry")}`}
+              aria-label={`Email ${MAIL}`}
+            >
               Email me
             </a>
-            <button
-              className="btn"
-              onClick={() =>
-                navigator.clipboard.writeText(MAIL).then(() => setCopied(true))
-              }
+            <a
+              className="social-icon whatsapp-icon"
+              href={WHATSAPP}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp at +8801971348862"
+              title="WhatsApp"
             >
-              {copied ? "Email copied" : "Copy email"}
-            </button>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d={siWhatsapp.path} />
+              </svg>
+            </a>
             <SocialIcon href={GH} icon={siGithub} label="GitHub" />
             <SocialIcon href={IN} label="LinkedIn" />
           </div>
@@ -926,12 +1023,13 @@ function App() {
           href="#top"
           aria-label="Jubaer Jishan — back to top"
         >
-          <svg viewBox="0 0 660 100" aria-hidden="true">
+          <svg viewBox="0 0 760 104" aria-hidden="true">
             {SIGNATURE_STROKES.map(({ x, d }, i) => (
               <path
                 className="signature-drawable"
                 d={d}
-                transform={`translate(${x} 0)`}
+                transform={`translate(${x} 97) scale(0.06347656 -0.06347656)`}
+                vectorEffect="non-scaling-stroke"
                 key={i}
               />
             ))}
@@ -946,7 +1044,7 @@ function App() {
               jubaer<span>.dev</span>
             </b>
           </a>
-          <p>Engineering resilient software for real-world teams.</p>
+          <p>Software engineer open to full-time roles in Dhaka or remote.</p>
           <nav className="footer-links" aria-label="Footer navigation">
             <a href="#work">Projects</a>
             <a href="#skills">Stack</a>
